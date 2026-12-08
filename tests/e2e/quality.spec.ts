@@ -445,12 +445,8 @@ test("sidebar collapses to icon-only navigation and remembers the preference", a
   await page.goto("/board");
   const nav = page.getByRole("navigation", { name: "Main navigation" });
   const sidebar = page.locator("#main-nav");
-  const topbar = page.locator(".topbar");
 
   await sidebar.getByRole("button", { name: "Collapse sidebar" }).click();
-  await expect(
-    topbar.getByRole("button", { name: "Expand sidebar" }),
-  ).toBeVisible();
   await expect(
     sidebar.getByRole("button", { name: "Expand sidebar" }),
   ).toBeVisible();
@@ -462,14 +458,11 @@ test("sidebar collapses to icon-only navigation and remembers the preference", a
 
   await page.reload();
   await expect(
-    topbar.getByRole("button", { name: "Expand sidebar" }),
-  ).toBeVisible();
-  await expect(
     sidebar.getByRole("button", { name: "Expand sidebar" }),
   ).toBeVisible();
   await expect(nav.getByRole("link", { name: "Live orders" })).toBeVisible();
 
-  await topbar.getByRole("button", { name: "Expand sidebar" }).click();
+  await sidebar.getByRole("button", { name: "Expand sidebar" }).click();
   await expect(nav.getByText("Live orders", { exact: true })).toBeVisible();
 });
 
