@@ -671,17 +671,11 @@ a {
   gap: 10px;
 }
 .order-title {
+  min-width: 0;
   font-size: 0.95rem;
   font-weight: 800;
   letter-spacing: -0.03em;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.board-column .order-title {
-  overflow: visible;
-  text-overflow: clip;
-  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .order-title span {
   font-weight: 700;
